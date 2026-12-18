@@ -1,0 +1,173 @@
+/*
+ * CONFIGURAÇÃO DO ESTABELECIMENTO
+ * --------------------------------
+ * Este é o único arquivo que muda de uma barbearia para outra.
+ * Telefones, preços, horários, equipe e textos ficam aqui e em nenhum outro lugar.
+ *
+ * demo: true  → site de demonstração. Nenhuma mensagem é enviada, a agenda é fictícia
+ *               e todo conteúdo ilustrativo aparece rotulado.
+ * demo: false → site de um cliente real. Preencha apenas com dados verdadeiros.
+ */
+window.CONFIG = {
+  demo: true,
+  theme: 'classic', // classic | premium | urban
+
+  brand: {
+    name: 'Navalha Norte',
+    kind: 'Barbearia',
+    city: 'Aracaju',
+    state: 'SE',
+    headline: 'Seu estilo merece mais do que um corte.',
+    subhead: 'Precisão, personalidade e cuidado em cada detalhe. Escolha seu barbeiro e agende seu horário.',
+    about: 'Barbearia de bairro com atendimento sem pressa: cada horário é reservado para um cliente só, do corte ao acabamento.'
+  },
+
+  contact: {
+    whatsapp: '5579900000000',          // só dígitos, com 55 + DDD
+    whatsappDisplay: '(79) 90000-0000',
+    instagram: null,                     // ex.: 'navalhanorte' (sem @). null = não exibe
+    address: { street: 'Rua Exemplo, 123', district: 'Centro', city: 'Aracaju', state: 'SE', zip: '49000-000' },
+    // Preencha só o que for confirmado pela barbearia. null = não aparece no site.
+    parking: null,
+    accessibility: null,
+    payments: ['Pix', 'cartão de débito', 'cartão de crédito', 'dinheiro']
+  },
+
+  timezone: 'America/Fortaleza',
+  // Horário de funcionamento. 0 = domingo ... 6 = sábado. null = fechado.
+  hours: { 0: null, 1: ['09:00', '20:00'], 2: ['09:00', '20:00'], 3: ['09:00', '20:00'], 4: ['09:00', '20:00'], 5: ['09:00', '20:00'], 6: ['08:00', '17:00'] },
+  // Feriados e dias especiais. hours: null = fechado.
+  specialDays: [
+    { date: '2026-12-24', name: 'Véspera de Natal', hours: ['08:00', '14:00'] },
+    { date: '2026-12-25', name: 'Natal', hours: null },
+    { date: '2026-12-31', name: 'Véspera de Ano-Novo', hours: ['08:00', '14:00'] },
+    { date: '2027-01-01', name: 'Ano-Novo', hours: null }
+  ],
+
+  booking: {
+    stepMinutes: 30,          // de quanto em quanto tempo começam os horários
+    minAdvanceMinutes: 60,    // antecedência mínima para agendar
+    daysAhead: 14,            // quantos dias aparecem no calendário
+    rules: [
+      'Chegue com 5 minutos de antecedência.',
+      'Atrasos acima de 15 minutos podem exigir reagendamento.',
+      'Para cancelar ou remarcar, avise pelo WhatsApp com pelo menos 2 horas de antecedência.'
+    ]
+  },
+
+  categories: [
+    { id: 'cabelo', n: 'Cabelo' }, { id: 'barba', n: 'Barba' }, { id: 'combo', n: 'Combos' },
+    { id: 'estetica', n: 'Estética' }, { id: 'especial', n: 'Especiais' }
+  ],
+
+  // m = duração em minutos; p = preço; from: true = "a partir de"
+  services: [
+    { id: 'corte', cat: 'cabelo', n: 'Corte masculino', d: 'Tesoura ou máquina, com lavagem e finalização.', m: 40, p: 40, art: 'classic' },
+    { id: 'degrade', cat: 'cabelo', n: 'Degradê', d: 'Low, mid ou high fade, acabamento na navalha.', m: 45, p: 45, art: 'midfade' },
+    { id: 'infantil', cat: 'cabelo', n: 'Corte infantil', d: 'Para crianças até 10 anos, com calma e paciência.', m: 35, p: 35, art: 'kid' },
+    { id: 'barba', cat: 'barba', n: 'Barba', d: 'Toalha quente, navalha e balm pós-barba.', m: 30, p: 35, art: 'beard' },
+    { id: 'combo', cat: 'combo', n: 'Corte + barba', d: 'Corte masculino e barba completa no mesmo horário.', m: 70, p: 70, combo: ['corte', 'barba'], art: 'combo' },
+    { id: 'sobr', cat: 'estetica', n: 'Sobrancelha', d: 'Alinhamento na navalha ou pinça.', m: 15, p: 15, art: 'brow' },
+    { id: 'pig', cat: 'estetica', n: 'Pigmentação', d: 'Disfarça falhas na barba ou no desenho do corte.', m: 30, p: 30, art: 'pig' },
+    { id: 'luzes', cat: 'especial', n: 'Luzes / platinado', d: 'Avaliação no dia; o valor final depende do comprimento.', m: 120, p: 150, from: true, art: 'platinum' }
+  ],
+
+  // services: ids dos serviços que o profissional faz.
+  // schedule: horário de trabalho de cada um (dentro do horário da casa). null = folga.
+  team: [
+    {
+      id: 'rafael', n: 'Rafael', role: 'Barbeiro',
+      bio: 'Especialista em degradê e acabamentos na navalha. Gosta de cortes com linhas marcadas.',
+      specialties: ['Degradê', 'Navalhado', 'Textured crop'],
+      services: ['corte', 'degrade', 'infantil', 'combo', 'sobr'],
+      schedule: { 0: null, 1: null, 2: ['09:00', '20:00'], 3: ['09:00', '20:00'], 4: ['09:00', '20:00'], 5: ['09:00', '20:00'], 6: ['08:00', '17:00'] },
+      breaks: [['12:00', '13:00']], instagram: null,
+      look: { skin: '#c68e63', hair: '#1c1410', style: 'fade', beard: 'short' }
+    },
+    {
+      id: 'eduardo', n: 'Eduardo', role: 'Barbeiro',
+      bio: 'Cuida de barba há mais tempo do que de cabelo. Toalha quente, navalha e desenho no detalhe.',
+      specialties: ['Barba modelada', 'Toalha quente', 'Pigmentação'],
+      services: ['corte', 'barba', 'combo', 'sobr', 'pig'],
+      schedule: { 0: null, 1: ['09:00', '18:00'], 2: ['09:00', '18:00'], 3: ['09:00', '18:00'], 4: ['09:00', '18:00'], 5: ['09:00', '18:00'], 6: null },
+      breaks: [['12:00', '13:00']], instagram: null,
+      look: { skin: '#8d5a3b', hair: '#0f0c0a', style: 'classic', beard: 'full' }
+    },
+    {
+      id: 'felipe', n: 'Felipe', role: 'Barbeiro e colorista',
+      bio: 'Faz da criança que chora no primeiro corte ao platinado completo. Atende à tarde e aos sábados.',
+      specialties: ['Corte infantil', 'Social', 'Platinado'],
+      services: ['corte', 'degrade', 'infantil', 'barba', 'combo', 'luzes'],
+      schedule: { 0: null, 1: ['13:00', '20:00'], 2: ['13:00', '20:00'], 3: ['13:00', '20:00'], 4: ['13:00', '20:00'], 5: ['13:00', '20:00'], 6: ['08:00', '17:00'] },
+      breaks: [], instagram: null,
+      look: { skin: '#e0b48f', hair: '#e8dcc2', style: 'crop', beard: 'none' }
+    }
+  ],
+
+  // Galeria de referências. image: caminho da foto autorizada (ex.: 'img/lowfade.webp').
+  // Sem foto, aparece uma ilustração marcada como referência, nunca como trabalho realizado.
+  gallery: [
+    { id: 'g1', n: 'Low fade', tag: 'cabelo', service: 'degrade', pro: 'rafael', art: 'lowfade', image: null },
+    { id: 'g2', n: 'Mid fade', tag: 'cabelo', service: 'degrade', pro: 'rafael', art: 'midfade', image: null },
+    { id: 'g3', n: 'Textured crop', tag: 'cabelo', service: 'degrade', pro: 'felipe', art: 'crop', image: null },
+    { id: 'g4', n: 'Social clássico', tag: 'cabelo', service: 'corte', pro: 'eduardo', art: 'classic', image: null },
+    { id: 'g5', n: 'Barba modelada', tag: 'barba', service: 'barba', pro: 'eduardo', art: 'beard', image: null },
+    { id: 'g6', n: 'Corte + barba', tag: 'combo', service: 'combo', pro: 'eduardo', art: 'combo', image: null },
+    { id: 'g7', n: 'Platinado', tag: 'especial', service: 'luzes', pro: 'felipe', art: 'platinum', image: null },
+    { id: 'g8', n: 'Infantil', tag: 'cabelo', service: 'infantil', pro: 'felipe', art: 'kid', image: null }
+  ],
+
+  // Estrutura: preencha só o que existe de verdade na barbearia.
+  amenities: [
+    { n: 'Horário marcado', d: 'Cada cliente tem seu horário. Sem fila de espera.' },
+    { n: 'Ambiente climatizado', d: 'Ar-condicionado no salão e na recepção.' },
+    { n: 'Wi-Fi para clientes', d: 'Para quem chega antes ou acompanha alguém.' },
+    { n: 'Produtos para levar', d: 'Os mesmos produtos usados no atendimento.' }
+  ],
+
+  // Planos. visits = atendimentos incluídos por mês; serviceRef = serviço avulso usado na comparação.
+  plans: [
+    { id: 'cabelo', n: 'Cabelo', price: 89, visits: 4, serviceRef: 'corte', includes: ['Até 4 cortes por mês (1 por semana)', '10% de desconto nos produtos'] },
+    { id: 'completo', n: 'Cabelo + barba', price: 139, visits: 4, serviceRef: 'combo', highlight: true, includes: ['Até 4 combos de corte + barba por mês', 'Prioridade no agendamento', '15% de desconto nos produtos'] },
+    { id: 'barba', n: 'Barba', price: 69, visits: 4, serviceRef: 'barba', includes: ['Até 4 barbas por mês (1 por semana)', '10% de desconto nos produtos'] }
+  ],
+  planRules: [
+    'Uso pessoal e intransferível.',
+    'Atendimentos não usados no mês não acumulam.',
+    'Agendamento pelo site ou WhatsApp, como qualquer cliente.',
+    'Pagamento mensal por Pix ou cartão.',
+    'Cancelamento a qualquer momento, com aviso de 30 dias.'
+  ],
+
+  products: [
+    { id: 'pomada', n: 'Pomada efeito seco', size: '80 g', use: 'Fixação média, acabamento fosco. Para cortes texturizados.', p: 45, art: 'pot', color: '#c9a66b' },
+    { id: 'oleo', n: 'Óleo para barba', size: '30 ml', use: 'Amacia os fios e reduz a coceira da barba em crescimento.', p: 39, art: 'bottle', color: '#7a2222' },
+    { id: 'balm', n: 'Balm pós-barba', size: '60 g', use: 'Hidrata e acalma a pele depois da navalha.', p: 35, art: 'pot', color: '#3a2a20' },
+    { id: 'shampoo', n: 'Shampoo 2 em 1', size: '250 ml', use: 'Para cabelo e barba, uso diário.', p: 42, art: 'tube', color: '#2f5f8a' },
+    { id: 'cera', n: 'Cera modeladora', size: '80 g', use: 'Brilho leve e fixação flexível. Para penteados clássicos.', p: 40, art: 'pot', color: '#5a1717' },
+    { id: 'pente', n: 'Pente de madeira', size: '15 cm', use: 'Dentes largos, não gera estática.', p: 25, art: 'comb', color: '#8a5a2b' }
+  ],
+  kits: [
+    { id: 'kitbarba', n: 'Kit barba', items: ['oleo', 'balm'], p: 68, art: 'kit', color: '#7a2222' }
+  ],
+
+  reviews: {
+    googleUrl: null,  // link do Perfil da Empresa no Google
+    rating: null,     // preencha só com a nota real
+    count: null,
+    items: []         // só avaliações reais, copiadas com autorização: { author, text, date, source }
+  },
+
+  faq: [
+    { q: 'Preciso agendar ou posso ir direto?', a: 'Atendemos com horário marcado. Se houver horário livre, encaixamos quem chegar, mas não dá para garantir.' },
+    { q: 'Quais formas de pagamento vocês aceitam?', a: 'Pix, cartão de débito, cartão de crédito e dinheiro.' },
+    { q: 'Como cancelo ou remarco?', a: 'Pelo WhatsApp, com pelo menos 2 horas de antecedência.' },
+    { q: 'Como funcionam os planos?', a: 'Você paga um valor fixo por mês e tem até 4 atendimentos do plano no mês, um por semana. O que não for usado não acumula.' },
+    { q: 'Atendem criança?', a: 'Sim, crianças até 10 anos, com o Rafael ou o Felipe.' }
+  ],
+
+  features: { gallery: true, team: true, plans: true, shop: true, reviews: true, faq: true },
+
+  // Mensuração: os eventos vão para window.dataLayer, se existir. Nenhum script externo é carregado.
+  analytics: { enabled: true }
+};

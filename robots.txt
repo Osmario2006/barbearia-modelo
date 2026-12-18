@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://osmario2006.github.io/barbearia-modelo/sitemap.xml
