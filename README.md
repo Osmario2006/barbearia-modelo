@@ -35,6 +35,7 @@ Sem build, sem dependências: HTML, CSS e JavaScript puro, servido pelo GitHub P
 4. Em `index.html`: troque título, description, Open Graph, `canonical`, e mude `noindex` para `index,follow`.
 5. Atualize `sitemap.xml` e `robots.txt` com o endereço final.
 6. Rode `node --test tests/` e publique.
+7. A cada atualização, troque o `?v=` dos arquivos em `index.html` para o navegador não usar versões antigas da cache.
 
 Com `demo: false`, o site também gera dados estruturados `HairSalon` (schema.org) a partir do `config.js`.
 
