@@ -66,6 +66,8 @@
       </div>
     </section>
 
+    <div class="marquee band" aria-hidden="true"><div class="mq-track" id="marquee"></div></div>
+
     <section class="sec rv" aria-labelledby="h-svc">
       <div class="wrap">
         <div class="sec-head"><div><h2 id="h-svc">Serviços</h2><p>Preço e duração na mesa. Escolha e agende.</p></div><a class="btn ghost sm" href="#servicos">Ver todos os serviços</a></div>
@@ -80,10 +82,18 @@
       </div>
     </section>
 
-    <section class="sec band rv" aria-labelledby="h-exp">
-      <div class="wrap">
-        <div class="sec-head"><div><h2 id="h-exp">A casa</h2><p class="muted" id="aboutTxt"></p></div></div>
-        <div class="amen" id="amen"></div>
+    <!-- Da rua até a cadeira: cena guiada pela rolagem (sem movimento, vira uma lista comum) -->
+    <section class="walk band" id="walk" aria-labelledby="h-exp">
+      <div class="walk-stick">
+        <div class="walk-scene" aria-hidden="true"><div class="walk-int" id="walkInt"></div><div class="walk-ext" id="walkExt"></div></div>
+        <div class="walk-copy wrap">
+          <p class="walk-kicker">A casa</p>
+          <h2 id="h-exp">Da rua até a cadeira</h2>
+          <p class="walk-about" id="aboutTxt"></p>
+          <ol class="walk-steps" id="amen"></ol>
+        </div>
+        <div class="walk-bar" aria-hidden="true"><i id="walkBar"></i></div>
+        <span class="demo-tag walk-tag">Ilustração demonstrativa</span>
       </div>
     </section>
 
@@ -266,5 +276,6 @@
 <script src="schedule.js"></script>
 <script src="art.js"></script>
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

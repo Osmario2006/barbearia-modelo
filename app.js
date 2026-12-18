@@ -157,9 +157,13 @@ document.addEventListener('click', e => {
 
 /* ---------- casa ---------- */
 $('aboutTxt').textContent = C.brand.about;
-$('amen').innerHTML = (C.amenities || []).map(a => `<div><b>${esc(a.n)}</b><span class="muted">${esc(a.d)}</span></div>`).join('')
-  + (C.contact.parking ? `<div><b>Estacionamento</b><span class="muted">${esc(C.contact.parking)}</span></div>` : '')
-  + (C.contact.accessibility ? `<div><b>Acessibilidade</b><span class="muted">${esc(C.contact.accessibility)}</span></div>` : '');
+$('amen').innerHTML = [...(C.amenities || []), ...(C.contact.parking ? [{ n: 'Estacionamento', d: C.contact.parking }] : []), ...(C.contact.accessibility ? [{ n: 'Acessibilidade', d: C.contact.accessibility }] : [])]
+  .map(a => `<li><b>${esc(a.n)}</b><span>${esc(a.d)}</span></li>`).join('');
+$('walkExt').innerHTML = A.storefront(C.brand.name);
+$('walkInt').innerHTML = A.interior();
+if (C.brand.walkImages) { /* fotos próprias: [rua, salão] */ $('walkExt').innerHTML = `<img src="${esc(C.brand.walkImages[0])}" alt="">`; $('walkInt').innerHTML = `<img src="${esc(C.brand.walkImages[1])}" alt="">`; document.querySelector('.walk-tag').hidden = true; }
+const mq = C.services.map(s => `<span>${esc(s.n)}</span><i>${s.from ? 'a partir de ' : ''}${brl(s.p)}</i>`).join('<b aria-hidden="true">✂</b>');
+$('marquee').innerHTML = `<div>${mq}<b>✂</b></div><div>${mq}<b>✂</b></div>`;
 
 /* ---------- equipe ---------- */
 const extra = (proId, key) => blocks.filter(b => b.pro === proId && b.day === key).map(b => [b.t, b.t + 30]);

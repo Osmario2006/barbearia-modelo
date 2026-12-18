@@ -91,5 +91,49 @@
   // Ícone do logo (poste)
   const pole = () => `<svg width="14" height="34" viewBox="0 0 14 34" aria-hidden="true"><rect width="14" height="34" rx="7" fill="currentColor"/><path d="M0 4l14 6v6L0 10zM0 18l14 6v6L0 24z" fill="var(--accent)"/></svg>`;
 
-  root.Art = { head, cut, product, hero, map, pole, looks };
+  // Cena "da rua até a cadeira": fachada (camada externa) e salão (camada interna).
+  // A porta fica no centro (x=600, y=470) para o zoom entrar por ela.
+  const storefront = name => `<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="800" fill="#1a1412"/>
+    <rect y="640" width="1200" height="160" fill="#2a2421"/><rect y="640" width="1200" height="8" fill="#3a322d"/>
+    ${Array.from({ length: 13 }, (_, i) => `<rect x="${i * 100}" y="700" width="60" height="6" fill="#3a322d"/>`).join('')}
+    <rect x="160" y="90" width="880" height="552" fill="var(--band)"/>
+    ${Array.from({ length: 11 }, (_, i) => `<rect x="160" y="${110 + i * 48}" width="880" height="2" fill="#000" opacity=".12"/>`).join('')}
+    <rect x="200" y="120" width="800" height="70" fill="#120d0b"/>
+    <text x="600" y="168" text-anchor="middle" font-family="var(--font-display)" font-size="44" letter-spacing="6" fill="var(--accent)">${(name || '').toUpperCase()}</text>
+    <path d="M180 210 h840 l-30 60 h-780Z" fill="var(--accent)"/>${Array.from({ length: 14 }, (_, i) => `<path d="M${180 + i * 60} 210 h30 l-2 60 h-30Z" fill="#000" opacity=".18"/>`).join('')}
+    <g><rect x="220" y="300" width="270" height="300" fill="#f3c98a" opacity=".85"/><rect x="220" y="300" width="270" height="300" fill="url(#wl)"/>
+      <rect x="710" y="300" width="270" height="300" fill="#f3c98a" opacity=".85"/><rect x="710" y="300" width="270" height="300" fill="url(#wl)"/>
+      <defs><radialGradient id="wl" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fff2cf" stop-opacity=".7"/><stop offset="1" stop-color="#7a4a1c" stop-opacity=".6"/></radialGradient></defs>
+      <path d="M260 600 v-90 h70 v-50 h40 v50 h30 v90Z M790 600 v-110 c0-30 50-30 50 0 v110Z" fill="#2a1a10" opacity=".55"/>
+      <rect x="212" y="292" width="286" height="316" fill="none" stroke="#120d0b" stroke-width="14"/><rect x="702" y="292" width="286" height="316" fill="none" stroke="#120d0b" stroke-width="14"/></g>
+    <rect x="530" y="330" width="140" height="290" fill="#ffe2a8"/><rect x="530" y="330" width="140" height="290" fill="url(#wl)"/><g class="w-door"><rect x="530" y="330" width="140" height="290" fill="#120d0b"/><rect x="544" y="344" width="112" height="180" fill="#f3c98a" opacity=".55"/><circle cx="648" cy="560" r="6" fill="var(--accent)"/></g>
+    <g transform="translate(1060 300)"><rect x="-14" y="0" width="28" height="200" rx="14" fill="#f3ece1"/>${Array.from({ length: 6 }, (_, i) => `<path d="M-14 ${10 + i * 34} l28 14 v12 l-28 -14Z" fill="#c0392b"/>`).join('')}<rect x="-18" y="-12" width="36" height="14" rx="6" fill="var(--accent)"/><rect x="-18" y="198" width="36" height="14" rx="6" fill="var(--accent)"/></g>
+    <rect y="0" width="1200" height="800" fill="url(#vig)"/><defs><radialGradient id="vig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient></defs>
+  </svg>`;
+
+  const interior = () => `<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="800" fill="#241a15"/>
+    ${Array.from({ length: 24 }, (_, i) => `<rect x="${i * 50}" y="0" width="2" height="520" fill="#000" opacity=".15"/>`).join('')}
+    <rect y="520" width="1200" height="280" fill="#151010"/>
+    ${Array.from({ length: 12 }, (_, i) => Array.from({ length: 4 }, (_, j) => `<rect x="${i * 100 + (j % 2) * 50}" y="${530 + j * 66}" width="50" height="66" fill="#f3ece1" opacity="${(i + j) % 2 ? .06 : .14}"/>`).join('')).join('')}
+    <rect x="390" y="90" width="420" height="330" rx="16" fill="#3b2e26" stroke="var(--accent)" stroke-width="10"/>
+    <rect x="410" y="110" width="380" height="290" rx="8" fill="#9fb2bf" opacity=".28"/><path d="M430 380 L560 130 L600 130 L470 380Z" fill="#fff" opacity=".08"/>
+    <rect x="360" y="420" width="480" height="24" fill="var(--wood)"/><rect x="380" y="444" width="440" height="70" fill="#1a1210"/>
+    <g fill="var(--accent)"><rect x="420" y="396" width="14" height="24" rx="3"/><rect x="444" y="386" width="16" height="34" rx="4"/><rect x="740" y="400" width="30" height="20" rx="4"/></g>
+    ${[180, 1020].map(x => `<g transform="translate(${x} 40)"><rect x="-2" y="0" width="4" height="70" fill="#111"/><path d="M-36 70 h72 l-14 40 h-44Z" fill="var(--accent)"/><ellipse cx="0" cy="112" rx="22" ry="6" fill="#fff4d6" opacity=".9"/></g><path d="M${x - 120} 640 L${x - 24} 152 h48 L${x + 120} 640Z" fill="#fff4d6" opacity=".05"/>`).join('')}
+    <g class="w-chair" transform="translate(600 470)">
+      <ellipse cx="0" cy="250" rx="170" ry="22" fill="#000" opacity=".4"/>
+      <rect x="-90" y="220" width="180" height="22" rx="11" fill="#2b2b2b"/><rect x="-14" y="150" width="28" height="80" fill="#8a8a8a"/>
+      <rect x="-130" y="90" width="260" height="70" rx="18" fill="#120d0b"/>
+      <rect x="-110" y="-120" width="220" height="230" rx="28" fill="#120d0b"/><rect x="-92" y="-104" width="184" height="196" rx="20" fill="var(--band)"/>
+      <rect x="-56" y="-170" width="112" height="56" rx="18" fill="#120d0b"/>
+      <rect x="-168" y="50" width="56" height="22" rx="11" fill="var(--accent)"/><rect x="112" y="50" width="56" height="22" rx="11" fill="var(--accent)"/>
+      <rect x="-80" y="160" width="160" height="12" rx="6" fill="var(--accent)"/>
+    </g>
+    <g transform="translate(100 260)"><rect x="-14" y="0" width="28" height="200" rx="14" fill="#f3ece1"/>${Array.from({ length: 6 }, (_, i) => `<path d="M-14 ${10 + i * 34} l28 14 v12 l-28 -14Z" fill="#c0392b"/>`).join('')}</g>
+    <rect width="1200" height="800" fill="url(#vig2)"/><defs><radialGradient id="vig2" cx=".5" cy=".6" r=".8"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient></defs>
+  </svg>`;
+
+  root.Art = { head, cut, product, hero, map, pole, looks, storefront, interior };
 })(window);

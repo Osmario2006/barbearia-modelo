@@ -13,6 +13,7 @@ Site de demonstração para apresentar a donos de barbearia. Pode ser replicado 
 | `schedule.js` | Regras da agenda (funções puras): horário da casa e de cada barbeiro, duração do serviço, intervalos, feriados, antecedência mínima. |
 | `app.js` | Monta as páginas a partir do `config.js`: home, serviços, portfólio, equipe, agendamento, planos, loja, contato, apresentação e painel. |
 | `art.js` | Ilustrações SVG usadas quando ainda não há fotos. Sempre aparecem rotuladas. |
+| `motion.js` | Movimento: cena "da rua até a cadeira" guiada pela rolagem, títulos que sobem palavra por palavra, faixa de serviços, parallax no hero, inclinação dos cartões, transições de página. |
 | `styles.css` | Design system com tokens e 3 temas: `classic`, `premium`, `urban`. |
 | `tests/agenda.test.mjs` | Testes da agenda. Rode com `node --test tests/`. |
 | `favicon.svg`, `og.png`, `robots.txt`, `sitemap.xml` | SEO e compartilhamento. |
@@ -46,6 +47,18 @@ Com `demo: false`, o site também gera dados estruturados `HairSalon` (schema.or
 - Página `#apresentacao`: troca de tema, pacotes Essencial/Profissional/Premium, link para o painel.
 - Página `#painel`: **maquete** do painel do barbeiro. Bloqueios ficam só no navegador.
 
+## Movimento
+
+Referência de estilo: o template gratuito "Barbershop Walk-In" do MotionSites.ai (rolar a página leva da rua até a cadeira).
+**Nenhum código, prompt, vídeo ou imagem do MotionSites foi copiado.** Os termos deles proíbem redistribuir o texto do prompt e o código-fonte, e não deixam claro o uso dos vídeos em sites de clientes. A cena aqui é desenhada em SVG próprio e animada com `motion.js`.
+
+- **Da rua até a cadeira:** seção fixa de 340vh. A fachada dá zoom na porta (a origem do zoom é medida na tela), a porta abre, o salão aparece e a câmera se aproxima da cadeira. Os diferenciais da casa acendem um por um.
+  Com fotos reais: `brand.walkImages: ['img/rua.webp', 'img/salao.webp']` no `config.js`.
+- **Títulos** sobem palavra por palavra ao aparecer. **Faixa** com serviços e preços em loop (pausa ao passar o mouse).
+- **Parallax** leve no hero, **cabeçalho** compacto ao rolar, **cartões** inclinam com o mouse, **total do carrinho** pulsa, **troca de página** com fade.
+- Só `transform` e `opacity` são animados, com um único `requestAnimationFrame` por rolagem.
+- **Sem movimento** quando o sistema pede "reduzir movimento", quando o aparelho tem 2 núcleos ou menos, ou em modo economia de dados: a cena vira uma composição estática com todos os itens visíveis, a faixa para e nada depende de animação.
+
 ## Mensuração
 
 `track()` envia eventos para `window.dataLayer`, se existir. Nenhum script de terceiros é carregado.
@@ -56,8 +69,9 @@ Para ligar Google Analytics/Tag Manager num cliente, avalie consentimento de coo
 ## Verificação feita (18/12/2026)
 
 - 8 testes automatizados da agenda passando (horário de sábado, feriados, duração inteira dentro do expediente, intervalo de almoço, antecedência mínima, folgas, primeiro disponível, economia real de combo e kit).
+- Cena "da rua até a cadeira" conferida em 6 pontos da rolagem, em 1280 px e 375 px, e com "reduzir movimento" ligado.
 - Teste de navegador (Chrome headless) em 1280 px e 375 px: todas as páginas sem rolagem horizontal; fluxo serviço → primeiro disponível → horário → dados com validação e máscara; carrinho (somar, tirar, total, botão desativado vazio); simulador de planos; troca de tema.
-- Lighthouse 12, perfil celular, servidor local, fontes do Google bloqueadas no ambiente de teste: desempenho 98, acessibilidade 100, boas práticas 100, SEO 66 (só por causa do `noindex` intencional da demo). LCP 1,9 s, CLS 0, TBT 0 ms. Online, com as fontes carregando, os números podem mudar.
+- Lighthouse 12, perfil celular, servidor local, fontes do Google bloqueadas no ambiente de teste: desempenho 98, acessibilidade 100, boas práticas 100, SEO 66 (só por causa do `noindex` intencional da demo). LCP 2,0 s, CLS 0, TBT 0 ms (medido de novo depois da camada de movimento, com o mesmo resultado). Online, com as fontes carregando, os números podem mudar.
 
 ## Limitações conhecidas
 
