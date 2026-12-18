@@ -55,7 +55,9 @@ if (photo) {
   const pre = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return; pre.disconnect();
     imgs.forEach(i => { i.loading = 'eager'; });
-    Promise.all(imgs.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => { ready = true; walk.classList.add('ready'); frame(); });
+    const go = () => { if (ready) return; ready = true; walk.classList.add('ready'); frame(); };
+    Promise.all(imgs.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(go);
+    setTimeout(go, 4000); // rede lenta: não segura a animação para sempre
   }, { rootMargin: '150% 0px' });
   pre.observe(walk);
 }
