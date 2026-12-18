@@ -34,10 +34,12 @@ if (!still()) {
 
 /* ---------- cena "da rua até a cadeira" ---------- */
 const walk = document.getElementById('walk');
-const ext = document.getElementById('walkExt'), int = document.getElementById('walkInt'), bar = document.getElementById('walkBar');
+const ext = document.getElementById('walkExt'), int = document.getElementById('walkInt'), chair = document.getElementById('walkChair'), bar = document.getElementById('walkBar');
+const photo = walk.classList.contains('photo');
 const steps = [...document.querySelectorAll('#amen li')];
-let walkOn = false;
-// Mede onde a porta está na tela para o zoom entrar exatamente por ela, em qualquer tamanho de tela.
+let walkOn = false, ready = !photo;
+
+// Ilustrações: mede onde a porta está para o zoom entrar exatamente por ela.
 function aimDoor() {
   const door = ext.querySelector('.w-door'); if (!door) return;
   const prev = ext.style.transform; ext.style.transform = 'none';
@@ -45,13 +47,77 @@ function aimDoor() {
   ext.style.transformOrigin = `${d.left - a.left + d.width / 2}px ${d.top - a.top + d.height * .45}px`;
   ext.style.transform = prev;
 }
-aimDoor(); addEventListener('resize', aimDoor);
+if (!photo) { aimDoor(); addEventListener('resize', aimDoor); }
+
+// Fotos: carrega e decodifica as camadas antes de animar, para não haver troca com imagem em branco.
+if (photo) {
+  const imgs = [...walk.querySelectorAll('.walk-scene img')];
+  const pre = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return; pre.disconnect();
+    imgs.forEach(i => { i.loading = 'eager'; });
+    Promise.all(imgs.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => { ready = true; walk.classList.add('ready'); frame(); });
+  }, { rootMargin: '150% 0px' });
+  pre.observe(walk);
+}
 new IntersectionObserver(es => { walkOn = es[0].isIntersecting; if (walkOn) frame(); }).observe(walk);
 
+const layers = [ext, int, chair].filter(Boolean);
+// Posição na tela (px) de um ponto u da foto (0 a 1), sem transformação, com object-fit: cover.
+function base(el, im, u) {
+  const img = el.firstElementChild, nw = img.naturalWidth || 1536, nh = img.naturalHeight || 1024;
+  const W = el.clientWidth, H = el.clientHeight, s = Math.max(W / nw, H / nh), dw = nw * s, dh = nh * s;
+  const pos = im.pos || [.5, .5];
+  return [(W - dw) * pos[0] + u[0] * dw, (H - dh) * pos[1] + u[1] * dh];
+}
+const lerp = (a, b, t) => a + (b - a) * t;
+const mix = (a, b, t) => ({ u: [lerp(a.u[0], b.u[0], t), lerp(a.u[1], b.u[1], t)], P: [lerp(a.P[0], b.P[0], t), lerp(a.P[1], b.P[1], t)], S: lerp(a.S, b.S, t) });
+// Coloca o ponto u da foto na posição P da tela, com escala S.
+function place(el, k) {
+  if (!el) return;
+  if (!k) { el.style.transform = 'none'; return; }
+  const im = window.CONFIG.brand.walk.images[[ext, int, chair].indexOf(el)], b = base(el, im, k.u);
+  // Mantém o quadro da foto cobrindo a tela inteira: nunca deixa aparecer borda vazia.
+  const W = el.clientWidth, H = el.clientHeight;
+  const tx = Math.min(0, Math.max(W - k.S * W, k.P[0] - k.S * b[0]));
+  const ty = Math.min(0, Math.max(H - k.S * H, k.P[1] - k.S * b[1]));
+  el.style.transformOrigin = '0 0';
+  el.style.transform = `translate(${tx}px, ${ty}px) scale(${k.S})`;
+}
+const fade = (el, o) => { if (el) el.style.opacity = o; };
+
 function renderWalk() {
-  if (still()) { steps.forEach(s => s.classList.add('on')); ext.style.cssText = ''; int.style.cssText = ''; return; }
+  if (still()) { steps.forEach(s => s.classList.add('on')); layers.forEach(l => { l.style.transform = ''; l.style.opacity = ''; }); return; }
   const r = walk.getBoundingClientRect(), total = walk.offsetHeight - innerHeight;
   const p = clamp(-r.top / Math.max(total, 1));
+  bar.style.transform = `scaleY(${p})`;
+  const n = steps.length, a = .12, b = .96;
+  const idx = p < a ? -1 : Math.min(n - 1, Math.floor(seg(p, a, b) * n));
+  steps.forEach((s, i) => { s.classList.toggle('on', i <= idx); s.classList.toggle('now', i === idx); });
+
+  if (photo) {
+    if (!ready) { place(ext, null, 1); fade(ext, 1); fade(int, 0); fade(chair, 0); return; }
+    const WK = window.CONFIG.brand.walk, [IE, II, IC] = WK.images;
+    // 1) da calçada até a porta: a fachada aproxima em direção ao arco visto pela porta
+    const Se = 1 + easeIO(seg(p, .06, .46)) * .9;
+    const Pe = base(ext, IE, IE.anchor);
+    place(ext, { u: IE.anchor, P: Pe, S: Se });
+    // 2) atravessando a porta: troca suave, com o arco das duas fotos no mesmo lugar e no mesmo tamanho
+    const cross = easeIO(seg(p, .4, .5));
+    fade(ext, 1 - cross); fade(int, cross);
+    // 3) dentro do salão: assenta no enquadramento natural e depois anda até a cadeira da frente
+    const k0 = { u: II.anchor, P: Pe, S: Se * WK.entryRatio };
+    const k1 = { u: II.anchor, P: base(int, II, II.anchor), S: 1.08 };
+    const k2 = chair ? { u: II.anchor2, P: base(chair, IC, IC.anchor), S: 1.1 * WK.chairRatio } : { u: II.anchor, P: k1.P, S: 1.2 };
+    const kf = p < .5 ? k0 : p < .64 ? mix(k0, k1, ease(seg(p, .5, .64))) : mix(k1, k2, easeIO(seg(p, .64, .86)));
+    place(int, kf);
+    // 4) até a cadeira: troca suave para o close, que termina de assentar
+    if (chair) {
+      fade(chair, easeIO(seg(p, .8, .9)));
+      place(chair, { u: IC.anchor, P: base(chair, IC, IC.anchor), S: 1.1 - ease(seg(p, .8, 1)) * .1 });
+    }
+    return;
+  }
+  // Ilustrações (sem fotos configuradas)
   const door = ext.querySelector('.w-door');
   if (door) door.style.transform = `scaleX(${1 - ease(seg(p, .04, .22)) * .92})`;
   const z = easeIO(seg(p, .08, .55));
@@ -60,11 +126,6 @@ function renderWalk() {
   const zi = ease(seg(p, .4, .72)), zc = easeIO(seg(p, .72, 1));
   int.style.opacity = seg(p, .4, .56);
   int.style.transform = `scale(${1.35 - zi * .35 + zc * .18}) translateY(${zc * -2}%)`;
-  bar.style.transform = `scaleY(${p})`;
-  const n = steps.length, a = .14, b = .96;
-  const idx = p < a ? -1 : Math.min(n - 1, Math.floor(seg(p, a, b) * n));
-  steps.forEach((s, i) => s.classList.toggle('on', i <= idx));
-  steps.forEach((s, i) => s.classList.toggle('now', i === idx));
 }
 
 /* ---------- parallax leve no hero e cabeçalho compacto ---------- */

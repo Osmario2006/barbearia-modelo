@@ -159,9 +159,22 @@ document.addEventListener('click', e => {
 $('aboutTxt').textContent = C.brand.about;
 $('amen').innerHTML = [...(C.amenities || []), ...(C.contact.parking ? [{ n: 'Estacionamento', d: C.contact.parking }] : []), ...(C.contact.accessibility ? [{ n: 'Acessibilidade', d: C.contact.accessibility }] : [])]
   .map(a => `<li><b>${esc(a.n)}</b><span>${esc(a.d)}</span></li>`).join('');
-$('walkExt').innerHTML = A.storefront(C.brand.name);
-$('walkInt').innerHTML = A.interior();
-if (C.brand.walkImages) { /* fotos próprias: [rua, salão] */ $('walkExt').innerHTML = `<img src="${esc(C.brand.walkImages[0])}" alt="">`; $('walkInt').innerHTML = `<img src="${esc(C.brand.walkImages[1])}" alt="">`; document.querySelector('.walk-tag').hidden = true; }
+const WK = C.brand.walk && C.brand.walk.images && C.brand.walk.images.length >= 2 ? C.brand.walk : null;
+if (WK) {
+  const pic = im => `<img src="${esc(im.src)}-1536.webp" srcset="${esc(im.src)}-900.webp 900w, ${esc(im.src)}-1536.webp 1536w" sizes="100vw" alt="" decoding="async" loading="lazy" style="object-position:${(im.pos || [.5, .5])[0] * 100}% ${(im.pos || [.5, .5])[1] * 100}%">`;
+  [['walkExt', 0], ['walkInt', 1], ['walkChair', 2]].forEach(([id, i]) => {
+    const im = WK.images[i], el = $(id);
+    if (!im) { el.remove(); return; }
+    el.innerHTML = pic(im);
+  });
+  $('walk').classList.add('photo');
+  document.querySelector('.walk-tag').textContent = WK.label || 'Imagens demonstrativas';
+  document.querySelector('.walk-tag').hidden = !WK.label && !C.demo;
+} else {
+  $('walkExt').innerHTML = A.storefront(C.brand.name);
+  $('walkInt').innerHTML = A.interior();
+  $('walkChair').remove();
+}
 const mq = C.services.map(s => `<span>${esc(s.n)}</span><i>${s.from ? 'a partir de ' : ''}${brl(s.p)}</i>`).join('<b aria-hidden="true">✂</b>');
 $('marquee').innerHTML = `<div>${mq}<b>✂</b></div><div>${mq}<b>✂</b></div>`;
 

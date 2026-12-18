@@ -53,8 +53,14 @@ Com `demo: false`, o site também gera dados estruturados `HairSalon` (schema.or
 Referência de estilo: o template gratuito "Barbershop Walk-In" do MotionSites.ai (rolar a página leva da rua até a cadeira).
 **Nenhum código, prompt, vídeo ou imagem do MotionSites foi copiado.** Os termos deles proíbem redistribuir o texto do prompt e o código-fonte, e não deixam claro o uso dos vídeos em sites de clientes. A cena aqui é desenhada em SVG próprio e animada com `motion.js`.
 
-- **Da rua até a cadeira:** seção fixa de 340vh. A fachada dá zoom na porta (a origem do zoom é medida na tela), a porta abre, o salão aparece e a câmera se aproxima da cadeira. Os diferenciais da casa acendem um por um.
-  Com fotos reais: `brand.walkImages: ['img/rua.webp', 'img/salao.webp']` no `config.js`.
+- **Da rua até a cadeira:** seção fixa de 380vh com 3 fotos (`img/01-fachada`, `img/02-interior`, `img/03-cadeira`, imagens demonstrativas geradas por IA, sem pessoas).
+  1. A fachada aproxima em direção à porta.
+  2. Troca gradual para o salão, com o arco do fundo das duas fotos no mesmo lugar e no mesmo tamanho (sem "pulo").
+  3. O salão assenta e a câmera anda até a cadeira da frente.
+  4. Troca gradual para o close da cadeira, alinhada pela própria cadeira.
+  O alinhamento usa pontos de referência de cada foto (`anchor`, `anchor2`) e as proporções `entryRatio` e `chairRatio` no `config.js`. A foto nunca sai do quadro (sem borda vazia). As 3 fotos são carregadas e decodificadas antes de a animação começar. Cada foto tem versão de 900 px (celular, ~50–77 KB) e 1536 px.
+  Para outro cliente: troque as fotos e ajuste `pos`/`anchor`. A 3ª foto é opcional. Sem fotos, volta a ilustração em SVG.
+  Com "reduzir movimento": mostra só a foto do salão, sem zoom.
 - **Títulos** sobem palavra por palavra ao aparecer. **Faixa** com serviços e preços em loop (pausa ao passar o mouse).
 - **Parallax** leve no hero, **cabeçalho** compacto ao rolar, **cartões** inclinam com o mouse, **total do carrinho** pulsa, **troca de página** com fade.
 - Só `transform` e `opacity` são animados, com um único `requestAnimationFrame` por rolagem.
@@ -76,7 +82,7 @@ Para ligar Google Analytics/Tag Manager num cliente, avalie consentimento de coo
 
 ## Limitações conhecidas
 
-- **Sem fotos reais.** As imagens são ilustrações SVG. Antes de vender, o ideal é ter fotos de uma barbearia parceira (com autorização).
+- **Poucas fotos.** Só a cena "da rua até a cadeira" usa fotos (geradas por IA, marcadas como demonstrativas). Hero, serviços, portfólio, equipe e loja ainda são ilustrações SVG. Antes de vender, o ideal é ter fotos de uma barbearia parceira (com autorização).
 - **Agenda não é real.** Sem servidor, o site só prepara a solicitação pelo WhatsApp. O GitHub Pages não roda backend.
 - Rotas com `#` limitam a indexação de páginas internas. Para SEO forte em clientes, gerar páginas estáticas por serviço (fase P2).
 - Comparador antes/depois e vídeo no hero não foram feitos: dependem de fotos/vídeos autorizados.

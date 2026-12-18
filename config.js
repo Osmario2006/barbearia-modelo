@@ -19,7 +19,24 @@ window.CONFIG = {
     state: 'SE',
     headline: 'Seu estilo merece mais do que um corte.',
     subhead: 'Precisão, personalidade e cuidado em cada detalhe. Escolha seu barbeiro e agende seu horário.',
-    about: 'Barbearia de bairro com atendimento sem pressa: cada horário é reservado para um cliente só, do corte ao acabamento.'
+    about: 'Barbearia de bairro com atendimento sem pressa: cada horário é reservado para um cliente só, do corte ao acabamento.',
+    // Cena "da rua até a cadeira". src = caminho sem o final; o site usa src-900.webp e src-1536.webp.
+    // pos = enquadramento inicial (object-position, 0 a 1).
+    // anchor = ponto da foto (0 a 1) usado para alinhar uma camada com a outra:
+    //   fachada: o arco do fundo visto pela porta | salão: o mesmo arco (anchor) e a cadeira da frente (anchor2) | cadeira: a cadeira.
+    // entryRatio: quanto o salão aparece menor pela porta da fachada do que na foto do salão.
+    // chairRatio: quanto a cadeira é maior na foto do close do que na foto do salão.
+    // A 3ª imagem é opcional. Sem imagens, o site usa ilustrações.
+    walk: {
+      label: 'Imagens demonstrativas geradas por IA',
+      entryRatio: 0.61,
+      chairRatio: 1.72,
+      images: [
+        { src: 'img/01-fachada', pos: [0.5, 0.08], anchor: [0.429, 0.454] },
+        { src: 'img/02-interior', pos: [0.38, 0.5], anchor: [0.337, 0.322], anchor2: [0.71, 0.664] },
+        { src: 'img/03-cadeira', pos: [0.45, 0.5], anchor: [0.456, 0.586] }
+      ]
+    }
   },
 
   contact: {
