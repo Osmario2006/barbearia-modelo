@@ -78,7 +78,7 @@ const mapsUrl = () => { const a = C.contact.address; return 'https://www.google.
 const workDays = p => { const ds = [1, 2, 3, 4, 5, 6, 0].filter(d => p.schedule[d] && C.hours[d]); return ds.map(d => WD[d].slice(0, 3).toLowerCase()).join(', '); };
 
 /* ---------- marca, menu, rodapé ---------- */
-const nav = [['inicio', 'Início'], ['servicos', 'Serviços'], ['portfolio', 'Portfólio', 'gallery'], ['equipe', 'Equipe', 'team'], ['planos', 'Planos', 'plans'], ['loja', 'Loja', 'shop'], ['contato', 'Contato']]
+const nav = [['inicio', 'Início'], ['servicos', 'Serviços'], ['portfolio', 'Estilos', 'gallery'], ['equipe', 'Equipe', 'team'], ['planos', 'Planos', 'plans'], ['loja', 'Loja', 'shop'], ['contato', 'Contato']]
   .filter(n => !n[2] || C.features[n[2]]);
 const pages = [...nav.map(n => n[0]), 'agendar', ...(C.demo ? ['apresentacao', 'painel'] : [])];
 $('logo').innerHTML = A.pole() + esc(C.brand.name);
@@ -105,7 +105,7 @@ $('heroFacts').innerHTML = [
   r.rating ? [`${String(r.rating).replace('.', ',')} no Google`, `${r.count} avaliações`] : ['Pagamento', list(C.contact.payments || [])]
 ].map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 $('heroArt').innerHTML = C.brand.heroImage
-  ? `<img src="${esc(C.brand.heroImage)}" alt="${esc(C.brand.heroAlt || 'Barbeiro atendendo um cliente')}" fetchpriority="high">`
+  ? `<img src="${esc(C.brand.heroImage)}" ${C.brand.heroSrcset ? `srcset="${esc(C.brand.heroSrcset)}" sizes="(max-width: 820px) 100vw, 50vw"` : ''} alt="${esc(C.brand.heroAlt || '')}" fetchpriority="high">`
   : A.hero('Ilustração de um homem com corte degradê e barba') + '<span class="demo-tag">Ilustração demonstrativa</span>';
 
 /* ---------- serviços ---------- */
@@ -129,9 +129,17 @@ $('svcAll').innerHTML = C.categories.map(c => {
 }).join('');
 
 /* ---------- portfólio ---------- */
-const galNote = C.demo || C.gallery.some(g => !g.image) ? 'Ilustrações de referência. No site real, entram fotos de trabalhos da casa, publicadas com autorização.' : 'Trabalhos feitos pela nossa equipe.';
+const galNote = 'Compare os estilos e veja preço, duração e horários disponíveis.';
 $('portNote').textContent = galNote; $('portNote2').textContent = galNote;
-const galItem = g => `<button data-gal="${g.id}" aria-label="${esc(g.n)}: ver detalhes">${g.image ? `<img src="${esc(g.image)}" alt="${esc(g.n)}" loading="lazy">` : A.cut(g.art, 'Ilustração de referência: ' + g.n)}<span class="cap">${esc(g.n)}<small>${esc(proById(g.pro)?.n || '')}</small></span></button>`;
+function galItem(g) {
+  const name = esc(g.n), pro = esc(proById(g.pro)?.n || '');
+  const attrs = `data-gal="${esc(g.id)}" aria-label="${name}: ver detalhes"`;
+  if (g.image) return `<button ${attrs}><img src="${esc(g.image)}" alt="" loading="lazy"><span class="cap">${name}<small>${pro}</small></span></button>`;
+  return `<button class="style-card" ${attrs}>
+    <strong>${name}</strong><span>${esc(g.description || '')}</span>
+    <span class="style-link">Ver detalhes <span aria-hidden="true">↗</span></span>
+  </button>`;
+}
 $('homeGal').innerHTML = C.gallery.slice(0, 4).map(galItem).join('');
 const gf = { tag: 'all', pro: 'all' };
 function renderGal() {
@@ -147,12 +155,13 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-gal]'); if (!b) return;
   const g = C.gallery.find(x => x.id === b.dataset.gal), s = svcById(g.service), p = proById(g.pro);
   const ok = p && s && p.services.includes(s.id);
-  openDialog(`<div class="pic">${g.image ? `<img src="${esc(g.image)}" alt="${esc(g.n)}">` : A.cut(g.art, 'Ilustração de referência: ' + g.n)}</div>
+  const photo = g.image || s?.image;
+  openDialog(`${photo ? `<div class="pic"><img src="${esc(photo)}" alt="${g.image ? esc(g.n) : ''}"></div>` : ''}
     <div class="in"><button class="close" data-close aria-label="Fechar">×</button><h3>${esc(g.n)}</h3>
-    ${g.image ? '' : '<span class="demo-tag" style="align-self:flex-start">Ilustração de referência</span>'}
+    ${g.description ? `<p>${esc(g.description)}</p>` : ''}
     <p>${esc(s ? s.n + ' · ' + s.m + ' min · ' + (s.from ? 'a partir de ' : '') + brl(s.p) : '')}</p>
     ${p ? `<p class="muted">Especialidade de ${esc(p.n)}</p>` : ''}
-    <a class="btn" href="#agendar" data-svc="${s ? s.id : ''}" ${ok ? `data-pro="${p.id}"` : ''} data-close data-track="portfolio_quero">Quero esse corte</a></div>`);
+    <a class="btn" href="#agendar" data-svc="${s ? s.id : ''}" ${ok ? `data-pro="${p.id}"` : ''} data-close data-track="portfolio_quero">Agendar serviço</a></div>`);
 });
 
 /* ---------- casa ---------- */
@@ -185,7 +194,7 @@ function proCard(p) {
   const first = p.services.includes('corte') ? 'corte' : p.services[0];
   const nx = S.nextFree(C, p.id, first, now(), 3, extra);
   return `<article class="pro">
-    <div class="pic">${p.image ? `<img src="${esc(p.image)}" alt="Foto de ${esc(p.n)}" loading="lazy">` : A.head({ ...p.look, label: 'Ilustração de ' + p.n }) + '<span class="demo-tag">Ilustração</span>'}</div>
+    ${p.image ? `<div class="pic"><img src="${esc(p.image)}" alt="Foto de ${esc(p.n)}" loading="lazy"></div>` : ''}
     <div class="in">
       <h3>${esc(p.n)}</h3><span class="role">${esc(p.role)} · trabalha ${workDays(p)}</span>
       <p style="margin:0">${esc(p.bio)}</p>
@@ -206,8 +215,6 @@ renderTeam();
     el.innerHTML = `${r.rating ? `<p style="font-size:20px"><b>${String(r.rating).replace('.', ',')}</b> de 5 no Google, ${r.count} avaliações.</p>` : ''}
       <div class="svc-grid">${items.map(i => `<blockquote class="panel" style="margin:0"><p>"${esc(i.text)}"</p><footer class="note">${esc(i.author)} · ${esc(i.source || 'Google')}${i.date ? ' · ' + esc(i.date) : ''}</footer></blockquote>`).join('')}</div>
       ${r.googleUrl ? `<p style="margin-top:16px"><a class="btn ghost sm" href="${esc(r.googleUrl)}">Ver todas no Google</a></p>` : ''}`;
-  } else if (C.demo) {
-    el.innerHTML = `<div class="rev-empty"><div><b>Espaço para avaliações reais do Google</b><p class="muted" style="margin:6px 0 0">Aqui entram a nota, o número de avaliações e trechos autorizados do Perfil da Empresa no Google, com link para o perfil. O modelo não mostra avaliações porque elas não podem ser inventadas.</p></div><span class="demo-tag">Demonstração</span></div>`;
   } else el.closest('section').hidden = true;
 })();
 
@@ -455,7 +462,7 @@ if (C.demo) {
   drawSkins();
   $('skins').addEventListener('click', e => { const b = e.target.closest('[data-skin]'); if (!b) return; applySkin(b.dataset.skin); store.set('skin', b.dataset.skin); try { localStorage.setItem('nn_skin', b.dataset.skin); } catch (err) {} drawSkins(); });
   $('tiers').innerHTML = [
-    ['Essencial', 'Disponível neste modelo', ['Site com a marca da barbearia', 'Serviços, preços e portfólio', 'Equipe e contato', 'Solicitação de horário pelo WhatsApp']],
+    ['Essencial', 'Disponível neste modelo', ['Site com a marca da barbearia', 'Serviços, preços e guia de estilos', 'Equipe e contato', 'Solicitação de horário pelo WhatsApp']],
     ['Profissional', 'Fase P2: precisa de servidor', ['Agenda real com confirmação automática', 'Painel do barbeiro com login', 'Bloqueios, folgas e cancelamentos', 'Gestão de serviços e equipe']],
     ['Premium', 'Fase P3: precisa de integrações', ['Assinaturas com cobrança recorrente', 'Loja com pedidos e estoque', 'Lembretes automáticos', 'Relatórios de ocupação e receita']]
   ].map(([n, s, l]) => `<article><h3>${n}</h3><p class="note">${s}</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
@@ -511,7 +518,7 @@ function route() {
   if (k === 'agendar') renderBook();
   if (k === 'painel' && window.renderPanel) renderPanel();
   if (k === 'equipe') renderTeam();
-  const titles = { inicio: '', servicos: 'Serviços e preços', portfolio: 'Portfólio', equipe: 'Equipe', agendar: 'Agendar horário', planos: 'Planos', loja: 'Loja', contato: 'Contato', apresentacao: 'Apresentação', painel: 'Painel' };
+  const titles = { inicio: '', servicos: 'Serviços e preços', portfolio: 'Guia de estilos', equipe: 'Equipe', agendar: 'Agendar horário', planos: 'Planos', loja: 'Loja', contato: 'Contato', apresentacao: 'Apresentação', painel: 'Painel' };
   document.title = titles[k] ? `${titles[k]} | ${C.brand.name}` : `${C.brand.name} | ${C.brand.kind} em ${C.brand.city} com agendamento online`;
   window.scrollTo(0, 0);
   track('pagina', { pagina: k });

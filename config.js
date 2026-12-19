@@ -17,9 +17,12 @@ window.CONFIG = {
     kind: 'Barbearia',
     city: 'Aracaju',
     state: 'SE',
-    headline: 'Seu estilo merece mais do que um corte.',
-    subhead: 'Precisão, personalidade e cuidado em cada detalhe. Escolha seu barbeiro e agende seu horário.',
-    about: 'Barbearia de bairro com atendimento sem pressa: cada horário é reservado para um cliente só, do corte ao acabamento.',
+    headline: 'Um tempo só seu.',
+    heroImage: 'img/03-cadeira-1536.webp',
+    heroSrcset: 'img/03-cadeira-900.webp 900w, img/03-cadeira-1536.webp 1536w',
+    heroAlt: 'Cadeira de couro vinho diante do espelho da barbearia',
+    subhead: 'Corte na tesoura, degradê ou barba com toalha quente. Escolha seu barbeiro e reserve um horário sem pressa.',
+    about: 'Você escolhe o corte. A gente cuida dos detalhes, da primeira conversa ao acabamento.',
     // Cena "da rua até a cadeira". src = caminho sem o final; o site usa src-900.webp e src-1536.webp.
     // pos = enquadramento inicial (object-position, 0 a 1).
     // anchor = ponto da foto (0 a 1) usado para alinhar uma camada com a outra:
@@ -28,7 +31,7 @@ window.CONFIG = {
     // chairRatio: quanto a cadeira é maior na foto do close do que na foto do salão.
     // A 3ª imagem é opcional. Sem imagens, o site usa ilustrações.
     walk: {
-      label: 'Imagens demonstrativas geradas por IA',
+      label: 'Imagens geradas por IA',
       entryRatio: 0.61,
       chairRatio: 1.72,
       images: [
@@ -79,14 +82,14 @@ window.CONFIG = {
 
   // m = duração em minutos; p = preço; from: true = "a partir de"
   services: [
-    { id: 'corte', cat: 'cabelo', n: 'Corte masculino', d: 'Tesoura ou máquina, com lavagem e finalização.', m: 40, p: 40, art: 'classic' },
-    { id: 'degrade', cat: 'cabelo', n: 'Degradê', d: 'Low, mid ou high fade, acabamento na navalha.', m: 45, p: 45, art: 'midfade' },
-    { id: 'infantil', cat: 'cabelo', n: 'Corte infantil', d: 'Para crianças até 10 anos, com calma e paciência.', m: 35, p: 35, art: 'kid' },
-    { id: 'barba', cat: 'barba', n: 'Barba', d: 'Toalha quente, navalha e balm pós-barba.', m: 30, p: 35, art: 'beard' },
-    { id: 'combo', cat: 'combo', n: 'Corte + barba', d: 'Corte masculino e barba completa no mesmo horário.', m: 70, p: 70, combo: ['corte', 'barba'], art: 'combo' },
-    { id: 'sobr', cat: 'estetica', n: 'Sobrancelha', d: 'Alinhamento na navalha ou pinça.', m: 15, p: 15, art: 'brow' },
-    { id: 'pig', cat: 'estetica', n: 'Pigmentação', d: 'Disfarça falhas na barba ou no desenho do corte.', m: 30, p: 30, art: 'pig' },
-    { id: 'luzes', cat: 'especial', n: 'Luzes / platinado', d: 'Avaliação no dia; o valor final depende do comprimento.', m: 120, p: 150, from: true, art: 'platinum' }
+    { id: 'corte', image: 'img/corte.webp', cat: 'cabelo', n: 'Corte masculino', d: 'Tesoura ou máquina, com lavagem e finalização.', m: 40, p: 40, art: 'classic' },
+    { id: 'degrade', image: 'img/degrade.webp', cat: 'cabelo', n: 'Degradê', d: 'Low, mid ou high fade, acabamento na navalha.', m: 45, p: 45, art: 'midfade' },
+    { id: 'infantil', image: 'img/infantil.webp', cat: 'cabelo', n: 'Corte infantil', d: 'Para crianças até 10 anos, com calma e paciência.', m: 35, p: 35, art: 'kid' },
+    { id: 'barba', image: 'img/barba.webp', cat: 'barba', n: 'Barba', d: 'Toalha quente, navalha e balm pós-barba.', m: 30, p: 35, art: 'beard' },
+    { id: 'combo', image: 'img/combo.webp', cat: 'combo', n: 'Corte + barba', d: 'Corte masculino e barba completa no mesmo horário.', m: 70, p: 70, combo: ['corte', 'barba'], art: 'combo' },
+    { id: 'sobr', image: 'img/sobr.webp', cat: 'estetica', n: 'Sobrancelha', d: 'Alinhamento na navalha ou pinça.', m: 15, p: 15, art: 'brow' },
+    { id: 'pig', image: 'img/pig.webp', cat: 'estetica', n: 'Pigmentação', d: 'Disfarça falhas na barba ou no desenho do corte.', m: 30, p: 30, art: 'pig' },
+    { id: 'luzes', image: 'img/luzes.webp', cat: 'especial', n: 'Luzes / platinado', d: 'Avaliação no dia; o valor final depende do comprimento.', m: 120, p: 150, from: true, art: 'platinum' }
   ],
 
   // services: ids dos serviços que o profissional faz.
@@ -112,7 +115,7 @@ window.CONFIG = {
     },
     {
       id: 'felipe', n: 'Felipe', role: 'Barbeiro e colorista',
-      bio: 'Faz da criança que chora no primeiro corte ao platinado completo. Atende à tarde e aos sábados.',
+      bio: 'Recebe os pequenos para o primeiro corte e também é especialista em platinado. Atende à tarde e aos sábados.',
       specialties: ['Corte infantil', 'Social', 'Platinado'],
       services: ['corte', 'degrade', 'infantil', 'barba', 'combo', 'luzes'],
       schedule: { 0: null, 1: ['13:00', '20:00'], 2: ['13:00', '20:00'], 3: ['13:00', '20:00'], 4: ['13:00', '20:00'], 5: ['13:00', '20:00'], 6: ['08:00', '17:00'] },
@@ -124,14 +127,14 @@ window.CONFIG = {
   // Galeria de referências. image: caminho da foto autorizada (ex.: 'img/lowfade.webp').
   // Sem foto, aparece uma ilustração marcada como referência, nunca como trabalho realizado.
   gallery: [
-    { id: 'g1', n: 'Low fade', tag: 'cabelo', service: 'degrade', pro: 'rafael', art: 'lowfade', image: null },
-    { id: 'g2', n: 'Mid fade', tag: 'cabelo', service: 'degrade', pro: 'rafael', art: 'midfade', image: null },
-    { id: 'g3', n: 'Textured crop', tag: 'cabelo', service: 'degrade', pro: 'felipe', art: 'crop', image: null },
-    { id: 'g4', n: 'Social clássico', tag: 'cabelo', service: 'corte', pro: 'eduardo', art: 'classic', image: null },
-    { id: 'g5', n: 'Barba modelada', tag: 'barba', service: 'barba', pro: 'eduardo', art: 'beard', image: null },
-    { id: 'g6', n: 'Corte + barba', tag: 'combo', service: 'combo', pro: 'eduardo', art: 'combo', image: null },
-    { id: 'g7', n: 'Platinado', tag: 'especial', service: 'luzes', pro: 'felipe', art: 'platinum', image: null },
-    { id: 'g8', n: 'Infantil', tag: 'cabelo', service: 'infantil', pro: 'felipe', art: 'kid', image: null }
+    { id: 'g1', description: 'O degradê começa perto da orelha e da nuca, preservando o volume nas laterais.', n: 'Low fade', tag: 'cabelo', service: 'degrade', pro: 'rafael', art: 'lowfade', image: null },
+    { id: 'g2', description: 'A transição começa no meio das laterais e cria mais contraste com o topo.', n: 'Mid fade', tag: 'cabelo', service: 'degrade', pro: 'rafael', art: 'midfade', image: null },
+    { id: 'g3', description: 'Topo curto e texturizado, com a franja penteada para a frente.', n: 'Textured crop', tag: 'cabelo', service: 'degrade', pro: 'felipe', art: 'crop', image: null },
+    { id: 'g4', description: 'Laterais aparadas e topo mais longo para pentear de lado.', n: 'Social clássico', tag: 'cabelo', service: 'corte', pro: 'eduardo', art: 'classic', image: null },
+    { id: 'g5', description: 'Contornos definidos na navalha, com o volume ajustado ao formato do rosto.', n: 'Barba modelada', tag: 'barba', service: 'barba', pro: 'eduardo', art: 'beard', image: null },
+    { id: 'g6', description: 'O corte e a barba se encontram nas costeletas, com uma transição suave.', n: 'Corte + barba', tag: 'combo', service: 'combo', pro: 'eduardo', art: 'combo', image: null },
+    { id: 'g7', description: 'Descoloração até um tom bem claro, com avaliação prévia dos fios.', n: 'Platinado', tag: 'especial', service: 'luzes', pro: 'felipe', art: 'platinum', image: null },
+    { id: 'g8', description: 'Corte no ritmo da criança, com pausas sempre que precisar.', n: 'Infantil', tag: 'cabelo', service: 'infantil', pro: 'felipe', art: 'kid', image: null }
   ],
 
   // Estrutura: preencha só o que existe de verdade na barbearia.
@@ -157,15 +160,15 @@ window.CONFIG = {
   ],
 
   products: [
-    { id: 'pomada', n: 'Pomada efeito seco', size: '80 g', use: 'Fixação média, acabamento fosco. Para cortes texturizados.', p: 45, art: 'pot', color: '#c9a66b' },
-    { id: 'oleo', n: 'Óleo para barba', size: '30 ml', use: 'Amacia os fios e reduz a coceira da barba em crescimento.', p: 39, art: 'bottle', color: '#7a2222' },
-    { id: 'balm', n: 'Balm pós-barba', size: '60 g', use: 'Hidrata e acalma a pele depois da navalha.', p: 35, art: 'pot', color: '#3a2a20' },
-    { id: 'shampoo', n: 'Shampoo 2 em 1', size: '250 ml', use: 'Para cabelo e barba, uso diário.', p: 42, art: 'tube', color: '#2f5f8a' },
-    { id: 'cera', n: 'Cera modeladora', size: '80 g', use: 'Brilho leve e fixação flexível. Para penteados clássicos.', p: 40, art: 'pot', color: '#5a1717' },
-    { id: 'pente', n: 'Pente de madeira', size: '15 cm', use: 'Dentes largos, não gera estática.', p: 25, art: 'comb', color: '#8a5a2b' }
+    { id: 'pomada', image: 'img/pomada.webp', n: 'Pomada efeito seco', size: '80 g', use: 'Fixação média, acabamento fosco. Para cortes texturizados.', p: 45, art: 'pot', color: '#c9a66b' },
+    { id: 'oleo', image: 'img/oleo.webp', n: 'Óleo para barba', size: '30 ml', use: 'Amacia os fios e reduz a coceira da barba em crescimento.', p: 39, art: 'bottle', color: '#7a2222' },
+    { id: 'balm', image: 'img/balm.webp', n: 'Balm pós-barba', size: '60 g', use: 'Hidrata e acalma a pele depois da navalha.', p: 35, art: 'pot', color: '#3a2a20' },
+    { id: 'shampoo', image: 'img/shampoo.webp', n: 'Shampoo 2 em 1', size: '250 ml', use: 'Para cabelo e barba, uso diário.', p: 42, art: 'tube', color: '#2f5f8a' },
+    { id: 'cera', image: 'img/cera.webp', n: 'Cera modeladora', size: '80 g', use: 'Brilho leve e fixação flexível. Para penteados clássicos.', p: 40, art: 'pot', color: '#5a1717' },
+    { id: 'pente', image: 'img/pente.webp', n: 'Pente de madeira', size: '15 cm', use: 'Dentes largos, não gera estática.', p: 25, art: 'comb', color: '#8a5a2b' }
   ],
   kits: [
-    { id: 'kitbarba', n: 'Kit barba', items: ['oleo', 'balm'], p: 68, art: 'kit', color: '#7a2222' }
+    { id: 'kitbarba', image: 'img/kitbarba.webp', n: 'Kit barba', items: ['oleo', 'balm'], p: 68, art: 'kit', color: '#7a2222' }
   ],
 
   reviews: {

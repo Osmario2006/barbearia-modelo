@@ -8,14 +8,16 @@ const html = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const lowEnd = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.connection && navigator.connection.saveData);
-const still = () => reduce.matches || lowEnd;
+const shortScreen = matchMedia('(max-height: 660px), (min-width: 701px) and (max-height: 735px)');
+const still = () => reduce.matches || lowEnd || shortScreen.matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (p, a, b) => clamp((p - a) / (b - a));           // 0..1 dentro do trecho [a, b]
 const ease = t => 1 - Math.pow(1 - t, 3);                     // easeOutCubic
 const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 function setMode() { html.classList.toggle('rm', still()); }
-setMode(); reduce.addEventListener?.('change', () => { setMode(); frame(); });
+setMode();
+[reduce, shortScreen].forEach(query => query.addEventListener?.('change', () => { setMode(); frame(); }));
 
 /* ---------- títulos que sobem palavra por palavra ---------- */
 function split(el) {
@@ -35,6 +37,7 @@ if (!still()) {
 /* ---------- cena "da rua até a cadeira" ---------- */
 const walk = document.getElementById('walk');
 const ext = document.getElementById('walkExt'), int = document.getElementById('walkInt'), chair = document.getElementById('walkChair'), bar = document.getElementById('walkBar');
+const stick = walk.querySelector('.walk-stick');
 const photo = walk.classList.contains('photo');
 const steps = [...document.querySelectorAll('#amen li')];
 let walkOn = false, ready = !photo;
@@ -88,9 +91,9 @@ function place(el, k) {
 const fade = (el, o) => { if (el) el.style.opacity = o; };
 
 function renderWalk() {
-  if (still()) { steps.forEach(s => s.classList.add('on')); layers.forEach(l => { l.style.transform = ''; l.style.opacity = ''; }); return; }
-  const r = walk.getBoundingClientRect(), total = walk.offsetHeight - innerHeight;
-  const p = clamp(-r.top / Math.max(total, 1));
+  if (still()) { steps.forEach(s => { s.classList.add('on'); s.classList.remove('now'); }); layers.forEach(l => { l.style.transform = ''; l.style.opacity = ''; }); return; }
+  const r = walk.getBoundingClientRect(), total = walk.offsetHeight - stick.offsetHeight;
+  const p = clamp(((photo ? top.offsetHeight : 0) - r.top) / Math.max(total, 1));
   bar.style.transform = `scaleY(${p})`;
   const n = steps.length, a = .12, b = .96;
   const idx = p < a ? -1 : Math.min(n - 1, Math.floor(seg(p, a, b) * n));
@@ -100,21 +103,22 @@ function renderWalk() {
     if (!ready) { place(ext, null, 1); fade(ext, 1); fade(int, 0); fade(chair, 0); return; }
     const WK = window.CONFIG.brand.walk, [IE, II, IC] = WK.images;
     // 1) da calçada até a porta: a fachada aproxima em direção ao arco visto pela porta
-    const Se = 1 + easeIO(seg(p, .06, .46)) * .9;
+    const zoom = seg(p, .04, .46);
+    const Se = 1 + zoom * zoom * (3 - 2 * zoom) * .9;
     const Pe = base(ext, IE, IE.anchor);
     place(ext, { u: IE.anchor, P: Pe, S: Se });
     // 2) atravessando a porta: troca suave, com o arco das duas fotos no mesmo lugar e no mesmo tamanho
-    const cross = easeIO(seg(p, .4, .5));
-    fade(ext, 1 - cross); fade(int, cross);
+    const cross = easeIO(seg(p, .36, .5));
+    fade(ext, 1 - cross); fade(int, 1);
     // 3) dentro do salão: assenta no enquadramento natural e depois anda até a cadeira da frente
-    const k0 = { u: II.anchor, P: Pe, S: Se * WK.entryRatio };
+    const k0 = { u: II.anchor, P: Pe, S: Math.max(1, Se * WK.entryRatio) };
     const k1 = { u: II.anchor, P: base(int, II, II.anchor), S: 1.08 };
     const k2 = chair ? { u: II.anchor2, P: base(chair, IC, IC.anchor), S: 1.1 * WK.chairRatio } : { u: II.anchor, P: k1.P, S: 1.2 };
     const kf = p < .5 ? k0 : p < .64 ? mix(k0, k1, ease(seg(p, .5, .64))) : mix(k1, k2, easeIO(seg(p, .64, .86)));
     place(int, kf);
     // 4) até a cadeira: troca suave para o close, que termina de assentar
     if (chair) {
-      fade(chair, easeIO(seg(p, .8, .9)));
+      fade(chair, easeIO(seg(p, .77, .91)));
       place(chair, { u: IC.anchor, P: base(chair, IC, IC.anchor), S: 1.1 - ease(seg(p, .8, 1)) * .1 });
     }
     return;
@@ -130,14 +134,33 @@ function renderWalk() {
   int.style.transform = `scale(${1.35 - zi * .35 + zc * .18}) translateY(${zc * -2}%)`;
 }
 
+// Evita cobrir a chamada da capa e repetir a reserva na cena da barbearia.
+const dock = document.querySelector('.dock');
+const visibleActions = new Set();
+const dockObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visibleActions.add(entry.target);
+    else visibleActions.delete(entry.target);
+  }
+  dock.classList.toggle('inline-cta', visibleActions.size > 0);
+}, { rootMargin: '-104px 0px 0px' });
+document.querySelectorAll('.hero .acts, .walk-cta').forEach(el => dockObserver.observe(el));
+
 /* ---------- parallax leve no hero e cabeçalho compacto ---------- */
 const heroArt = document.getElementById('heroArt'), top = document.querySelector('.top');
+if (photo) {
+  const syncHeader = () => {
+    walk.style.setProperty('--walk-top', `${top.offsetHeight}px`);
+    frame();
+  };
+  new ResizeObserver(syncHeader).observe(top);
+}
 function renderScroll() {
   const y = scrollY;
   top.classList.toggle('scrolled', y > 24);
-  if (!still() && heroArt && y < innerHeight * 1.2) {
-    const svg = heroArt.firstElementChild;
-    if (svg) svg.style.transform = `translateY(${y * .08}px) scale(${1.04 + y * .00008})`;
+  const image = heroArt?.firstElementChild;
+  if (image && (still() || y < innerHeight * 1.2)) {
+    image.style.transform = still() ? '' : `scale(${1 + y * .0001})`;
   }
 }
 
