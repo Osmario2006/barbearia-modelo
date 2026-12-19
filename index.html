@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="font-css" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261219a">
+<link rel="stylesheet" href="styles.css?v=20261219b">
 <script src="config.js?v=20261219a"></script>
 <script>
   // Aplica o tema antes de desenhar a página (evita piscar).
@@ -66,7 +66,12 @@
       </div>
     </section>
 
-    <div class="marquee band" aria-hidden="true"><div class="mq-track" id="marquee"></div></div>
+    <div class="marquee band" role="region" aria-label="Serviços e preços">
+      <div class="mq-view">
+        <div class="mq-track" id="marquee"></div>
+      </div>
+      <button type="button" class="mq-toggle" id="mqToggle" aria-controls="marquee" aria-label="Pausar carrossel"></button>
+    </div>
 
     <section class="sec rv" aria-labelledby="h-svc">
       <div class="wrap">
@@ -276,7 +281,7 @@
 
 <script src="schedule.js?v=20261219a"></script>
 <script src="art.js?v=20261219a"></script>
-<script src="app.js?v=20261219a"></script>
+<script src="app.js?v=20261219b"></script>
 <script src="motion.js?v=20261219a"></script>
 </body>
 </html>

@@ -184,8 +184,18 @@ if (WK) {
   $('walkInt').innerHTML = A.interior();
   $('walkChair').remove();
 }
-const mq = C.services.map(s => `<span>${esc(s.n)}</span><i>${s.from ? 'a partir de ' : ''}${brl(s.p)}</i>`).join('<b aria-hidden="true">✂</b>');
-$('marquee').innerHTML = `<div>${mq}<b>✂</b></div><div>${mq}<b>✂</b></div>`;
+const mq = C.services.map(s => `
+  <span class="mq-item">${esc(s.n)} <i>${s.from ? 'a partir de ' : ''}${brl(s.p)}</i></span>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="5" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><path d="M7.5 8 21 19M7.5 16 21 5"/>
+  </svg>`).join('');
+const mqTrack = $('marquee'), mqToggle = $('mqToggle');
+mqTrack.innerHTML = `<div>${mq}</div><div aria-hidden="true">${mq}</div>`;
+mqToggle.addEventListener('click', () => {
+  const paused = mqTrack.classList.toggle('paused');
+  mqToggle.setAttribute('aria-label', paused ? 'Retomar carrossel' : 'Pausar carrossel');
+  mqToggle.classList.toggle('play', paused);
+});
 
 /* ---------- equipe ---------- */
 const extra = (proId, key) => blocks.filter(b => b.pro === proId && b.day === key).map(b => [b.t, b.t + 30]);

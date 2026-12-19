@@ -367,17 +367,24 @@ html:not(.rm) .walk.photo .walk-stick { top: var(--walk-top,60px); height: calc(
 .rm .walk-bar { display: none }
 
 /* ============ FAIXA DE SERVIÇOS ============ */
-.marquee { overflow: hidden; border-top: 1px solid rgba(255,255,255,.1); padding-block: 18px }
-.mq-track { display: flex; width: max-content; animation: mq 48s linear infinite }
-.mq-track > div { display: flex; align-items: baseline; gap: 18px; padding-right: 18px; white-space: nowrap }
-.mq-track span { font: var(--display-weight) clamp(24px, 3vw, 34px)/1 var(--font-display); text-transform: var(--display-case) }
-.mq-track i { font-style: normal; color: var(--accent-band, var(--accent)); font-weight: 700 }
-.mq-track b { color: var(--accent-band, var(--accent)); opacity: .7; padding-inline: 10px }
-.marquee:hover .mq-track { animation-play-state: paused }
+.marquee { display: flex; align-items: center; border-top: 1px solid rgba(255,255,255,.14); color: var(--band-ink) }
+.mq-view { flex: 1; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent) }
+.mq-track { display: flex; width: max-content; animation: mq 44s linear infinite }
+.mq-track > div { display: flex; align-items: center; justify-content: space-around; flex: none; min-width: 100vw; min-height: clamp(44px, 3.4vw, 52px); white-space: nowrap }
+.mq-item { display: flex; align-items: center; gap: 10px; padding-inline: clamp(16px, 1.6vw, 28px); font: var(--display-weight) clamp(17px, 1.4vw, 21px)/1.2 var(--font-display); text-transform: var(--display-case) }
+.mq-item i { font: 700 14px/1.2 var(--font-body); color: var(--accent-band, var(--accent)); text-transform: none }
+.mq-track svg { color: var(--accent-band, var(--accent)); opacity: .75 }
+.mq-toggle { display: grid; place-items: center; width: 46px; min-height: 44px; background: none; color: var(--accent-band, var(--accent)); border: 0; cursor: pointer; outline-offset: -4px }
+.mq-toggle::before { content: ''; width: 4px; height: 13px; border-inline: 3px solid }
+.mq-toggle.play::before { width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid currentColor; border-right: 0 }
+.mq-track.paused { animation-play-state: paused }
+@media (hover: hover) { .mq-view:hover .mq-track { animation-play-state: paused } }
 @keyframes mq { to { transform: translateX(-50%) } }
-.rm .mq-track { animation: none; flex-wrap: wrap; width: auto }
-.rm .mq-track > div + div { display: none }
-.rm .mq-track > div { flex-wrap: wrap; white-space: normal; padding-inline: clamp(16px, 4vw, 32px) }
+/* A altura da janela só afeta o passeio pelo salão. Na faixa, respeite a preferência do aparelho. */
+@media (prefers-reduced-motion: reduce) {
+  .mq-view { overflow-x: auto; scrollbar-width: thin }
+  .mq-toggle, .mq-track > div + div { display: none }
+}
 
 /* ============ TÍTULOS, CABEÇALHO, CARTÕES ============ */
 .split .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .18em; margin-bottom: -.18em }
