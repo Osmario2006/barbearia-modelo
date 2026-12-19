@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Navalha Norte | Barbearia em Aracaju com agendamento online</title>
-<meta name="claude:search" content="Site modelo de barbearia, a Navalha Norte, com página inicial completa, catálogo de serviços por categoria, portfólio de cortes com filtros, equipe, clube de assinatura com simulador de economia, loja com carrinho, perguntas frequentes e contato. O visitante agenda escolhendo serviço, barbeiro, dia e horário respeitando duração e escala, e envia a solicitação pelo WhatsApp. Tem três temas visuais (Classic, Premium, Urban) e uma prévia de painel do barbeiro. Template de site para barbearia ou barber shop.">
+<meta name="claude:search" content="Site modelo de barbearia, a Navalha Norte, com página inicial completa, catálogo de serviços por categoria, guia de estilos com filtros, equipe, clube de assinatura com simulador de economia, loja com carrinho, perguntas frequentes e contato. O visitante agenda escolhendo serviço, barbeiro, dia e horário respeitando duração e escala, e envia a solicitação pelo WhatsApp. Tem três temas visuais (Classic, Premium, Urban) e uma prévia de painel do barbeiro. Template de site para barbearia ou barber shop.">
 <meta name="description" content="Barbearia em Aracaju com horário marcado. Corte, degradê, barba e combos. Veja preços, escolha seu barbeiro e solicite seu horário pelo WhatsApp.">
 <!-- Site de demonstração: não indexar. Em um cliente real, troque por index,follow. -->
 <meta name="robots" content="noindex,follow">
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="font-css" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261218g">
-<script src="config.js?v=20261218g"></script>
+<link rel="stylesheet" href="styles.css?v=20261219a">
+<script src="config.js?v=20261219a"></script>
 <script>
   // Aplica o tema antes de desenhar a página (evita piscar).
   (function () {
@@ -36,7 +36,7 @@
 <body>
 
 <a class="sr" href="#main">Pular para o conteúdo</a>
-<div class="demo-bar" id="demoBar" hidden>Site de demonstração: nomes, preços, fotos e agenda são fictícios. Nenhuma mensagem é enviada.</div>
+<div class="demo-bar" id="demoBar" hidden>Demonstração com dados fictícios e imagens geradas por IA. Nenhuma mensagem é enviada.</div>
 
 <header class="top">
   <div class="wrap">
@@ -77,7 +77,7 @@
 
     <section class="sec rv" data-feature="gallery" aria-labelledby="h-port" style="padding-top:0">
       <div class="wrap">
-        <div class="sec-head"><div><h2 id="h-port">Cortes que fazemos</h2><p id="portNote"></p></div><a class="btn ghost sm" href="#portfolio">Ver portfólio</a></div>
+        <div class="sec-head"><div><h2 id="h-port">Guia de estilos</h2><p id="portNote"></p></div><a class="btn ghost sm" href="#portfolio">Ver todos os estilos</a></div>
         <div class="gal" id="homeGal"></div>
       </div>
     </section>
@@ -91,6 +91,7 @@
           <h2 id="h-exp">Da rua até a cadeira</h2>
           <p class="walk-about" id="aboutTxt"></p>
           <ol class="walk-steps" id="amen"></ol>
+          <a class="btn light sm walk-cta" href="#agendar" data-track="cta_agendar_casa">Reserve sua cadeira</a>
         </div>
         <div class="walk-bar" aria-hidden="true"><i id="walkBar"></i></div>
         <span class="demo-tag walk-tag">Ilustração demonstrativa</span>
@@ -160,7 +161,7 @@
   <!-- ============ PORTFÓLIO ============ -->
   <section data-page="portfolio" class="sec" aria-labelledby="h-p2" hidden>
     <div class="wrap">
-      <h1 id="h-p2">Portfólio</h1>
+      <h1 id="h-p2">Guia de estilos</h1>
       <p class="muted" id="portNote2"></p>
       <div class="chips" id="galFilter" role="group" aria-label="Filtrar cortes"></div>
       <div class="gal" id="galAll"></div>
@@ -273,9 +274,9 @@
 
 <dialog id="dlg"></dialog>
 
-<script src="schedule.js?v=20261218g"></script>
-<script src="art.js?v=20261218g"></script>
-<script src="app.js?v=20261218g"></script>
-<script src="motion.js?v=20261218g"></script>
+<script src="schedule.js?v=20261219a"></script>
+<script src="art.js?v=20261219a"></script>
+<script src="app.js?v=20261219a"></script>
+<script src="motion.js?v=20261219a"></script>
 </body>
 </html>

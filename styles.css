@@ -78,22 +78,22 @@ input[aria-invalid=true] { border-color: #c0392b }
 .top { position: sticky; top: 0; z-index: 20; background: var(--band); color: var(--band-ink); border-bottom: 1px solid rgba(255,255,255,.06) }
 .top .wrap { display: flex; align-items: center; gap: 16px; min-height: 68px }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; font: var(--display-weight) 24px var(--font-display); text-transform: var(--display-case); letter-spacing: var(--display-track) }
-.menu { display: flex; gap: 2px; overflow-x: auto; flex: 1; scrollbar-width: none; justify-content: center }
+.menu { display: flex; gap: 2px; overflow-x: auto; flex: 1; scrollbar-width: none; justify-content: safe center }
 .menu::-webkit-scrollbar { display: none }
 .menu a { flex: none; text-decoration: none; padding: 10px 13px; border-radius: 999px; font-weight: 600; font-size: 15px; color: var(--band-mute) }
 .menu a:hover { color: var(--band-ink) }
 .menu a[aria-current=page] { color: var(--band-ink); background: rgba(255,255,255,.1) }
-.top .btn { flex: none; min-height: 44px; padding: 8px 18px }
+.top .btn { background: var(--band-ink); color: var(--band); flex: none; min-height: 44px; padding: 8px 18px }
 @media (max-width: 900px) {
   .top .wrap { flex-wrap: wrap; gap: 4px 12px; padding-block: 8px }
   .menu { order: 3; flex-basis: 100%; justify-content: flex-start; margin: 0 -8px }
   .top .btn { margin-left: auto }
 }
-.dock { display: none }
+.dock, .dock.inline-cta { display: none }
 @media (max-width: 700px) {
   .top .btn { display: none }
   .dock { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; gap: 8px }
-  .dock .btn { flex: 1; box-shadow: 0 10px 24px rgba(0,0,0,.25) }
+  .dock .btn { border-color: var(--band-ink); flex: 1; box-shadow: 0 10px 24px rgba(0,0,0,.25) }
   .dock .btn.ghost { flex: none; background: var(--surface); color: var(--ink); border-color: var(--line) }
   body { padding-bottom: 84px }
 }
@@ -128,6 +128,11 @@ input[aria-invalid=true] { border-color: #c0392b }
 /* ============ PORTFÓLIO ============ */
 .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; margin-top: 20px }
 .gal button { all: unset; cursor: pointer; display: block; border-radius: var(--radius); overflow: hidden; position: relative; background: var(--chip); aspect-ratio: 4 / 5 }
+.gal .style-card { box-sizing: border-box; aspect-ratio: auto; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--surface); color: var(--mute); border: 1px solid var(--line) }
+.style-card strong { color: var(--ink); font: var(--display-weight) 26px/1.15 var(--font-display) }
+.style-card .style-link { color: var(--ink); margin-top: auto; font-size: 14px; font-weight: 700 }
+.style-card .style-link span { color: var(--accent); margin-left: 6px }
+.gal .style-card:hover { border-color: var(--accent); background: var(--chip) }
 .gal button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 .gal svg, .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s }
 .gal button:hover svg, .gal button:hover img { transform: scale(1.04) }
@@ -150,6 +155,7 @@ dialog::backdrop { background: rgba(0,0,0,.6) }
 /* ============ EQUIPE ============ */
 .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px }
 .pro { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow) }
+.pro h3 { font-size: 32px; margin-bottom: 4px }
 .pro .pic { aspect-ratio: 5 / 4; background: var(--chip); position: relative }
 .pro .pic svg { width: 100%; height: 100% }
 .pro .pic .demo-tag { position: absolute; left: 10px; top: 10px }
@@ -192,7 +198,7 @@ dialog::backdrop { background: rgba(0,0,0,.6) }
 .shop { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start }
 .prods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px }
 .prod { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column }
-.prod .art { background: var(--chip); aspect-ratio: 1 / .78 }
+.prod .art { background: var(--chip); aspect-ratio: 1 }
 .prod .art svg { width: 100%; height: 100% }
 .prod .in { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1 }
 .prod .size { font-size: 13px; color: var(--mute) }
@@ -322,27 +328,29 @@ footer .base { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; pa
 .walk-ext, .walk-int, .walk-chair { position: absolute; inset: 0; will-change: transform, opacity }
 .walk-ext { transform-origin: 50% 59% }
 .walk-int, .walk-chair { opacity: 0 }
-.walk.photo { height: 380vh }
+html:not(.rm) .walk.photo .walk-stick { top: var(--walk-top,60px); height: calc(100vh - var(--walk-top,60px)); height: calc(100svh - var(--walk-top,60px)) }
+.walk-cta { margin-top: 18px }
 .walk.photo .walk-stick::after { background: linear-gradient(90deg, rgba(12,7,6,.86) 0%, rgba(12,7,6,.62) 34%, rgba(12,7,6,.12) 62%, transparent 80%), linear-gradient(0deg, rgba(12,7,6,.45), transparent 35%) }
 .walk-ext > *, .walk-int > *, .walk-chair > * { width: 100%; height: 100%; object-fit: cover; display: block }
 .w-door { transform-box: fill-box; transform-origin: left center }
 .walk-stick::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,6,5,.82) 0%, rgba(10,6,5,.55) 38%, transparent 70%); pointer-events: none }
-.walk-copy { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(32px, 7vh, 72px); color: #f3ece1 }
+.walk-copy { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(24px, 5vh, 64px); color: #f3ece1 }
 .walk-copy > * { max-width: 460px }
 .walk-kicker { font-weight: 700; color: var(--accent-band, var(--accent)); margin-bottom: 8px }
 .walk-about { color: #d9cbbf }
 .walk-steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 4px }
-.walk-steps li { padding: 10px 0 10px 18px; border-left: 2px solid rgba(255,255,255,.18); opacity: .38; transition: opacity .4s, border-color .4s, transform .4s }
-.walk-steps li.on { opacity: .8 }
-.walk-steps li.now { opacity: 1; border-color: var(--accent); transform: translateX(4px) }
+.walk-steps li { padding: 5px 0 5px 16px; border-left: 2px solid rgba(255,255,255,.18); opacity: .84; transition: opacity .4s, border-color .4s, transform .4s }
+.walk-steps li.on { opacity: .94 }
+.walk-steps li.now { opacity: 1; border-color: var(--accent-band, var(--accent)); transform: translateX(4px) }
 .walk-steps b { display: block; font-size: 18px }
-.walk-steps span { font-size: 15px; color: #d9cbbf }
+.walk-steps span { font-size: 15px; color: #fff6eb }
 .walk-bar { position: absolute; right: clamp(12px, 3vw, 32px); top: 20%; bottom: 20%; width: 3px; background: rgba(255,255,255,.15); z-index: 2; border-radius: 2px; overflow: hidden }
 .walk-bar i { display: block; height: 100%; background: var(--accent); transform-origin: top; transform: scaleY(0) }
-.walk-tag { position: absolute; right: 16px; top: 16px; z-index: 2 }
+.walk .walk-tag { background: rgb(22 12 8 / 76%); color: #fff5e6; position: absolute; right: 16px; top: 16px; z-index: 2 }
 @media (max-width: 700px) {
   .walk-stick::after { background: linear-gradient(0deg, rgba(10,6,5,.92) 0%, rgba(10,6,5,.7) 45%, transparent 75%) }
-  .walk-steps li { padding-block: 6px }
+  .walk-copy { padding-bottom: calc(38px + env(safe-area-inset-bottom)); padding-right: 28px }
+  .walk-steps li { padding-block: 5px }
   .walk-steps span { font-size: 14px; display: none }
   .walk-steps li.now span, .rm .walk-steps span { display: block }
   .walk-about { display: none }
@@ -351,6 +359,7 @@ footer .base { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; pa
 /* Sem movimento: a seção vira uma composição estática com todos os itens visíveis. */
 .rm .walk { height: auto }
 .rm .walk-stick { position: relative; height: auto; min-height: 640px }
+.rm .walk-copy { padding-top: 160px }
 .rm .walk-ext { display: none }
 .rm .walk-int { opacity: 1 }
 .rm .walk-chair { display: none }
@@ -378,7 +387,7 @@ footer .base { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; pa
 .top .wrap { transition: min-height .3s }
 .top.scrolled { box-shadow: 0 8px 24px rgba(0,0,0,.25) }
 .top.scrolled .wrap { min-height: 58px }
-.hero-art > svg { transition: transform .1s linear; transform-origin: 50% 40% }
+.hero-art > svg, .hero-art > img { transition: transform .1s linear; transform-origin: 50% 40% }
 .svc, .pro, .plan { transition: transform .35s cubic-bezier(.2,.75,.1,1), border-color .2s, box-shadow .3s; will-change: transform }
 .tilting { box-shadow: 0 18px 40px rgba(0,0,0,.18) }
 .opt[aria-pressed=true] { animation: sel .28s ease-out }

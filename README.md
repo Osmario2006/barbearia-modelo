@@ -11,8 +11,8 @@ Site de demonstração para apresentar a donos de barbearia. Pode ser replicado 
 |---|---|
 | `config.js` | **Todos os dados do estabelecimento**: marca, contato, horários, feriados, serviços, equipe e escala, galeria, planos, produtos, FAQ, seções ativas, tema. |
 | `schedule.js` | Regras da agenda (funções puras): horário da casa e de cada barbeiro, duração do serviço, intervalos, feriados, antecedência mínima. |
-| `app.js` | Monta as páginas a partir do `config.js`: home, serviços, portfólio, equipe, agendamento, planos, loja, contato, apresentação e painel. |
-| `art.js` | Ilustrações SVG usadas quando ainda não há fotos. Sempre aparecem rotuladas. |
+| `app.js` | Monta as páginas a partir do `config.js`: home, serviços, guia de estilos, equipe, agendamento, planos, loja, contato, apresentação e painel. |
+| `art.js` | Ícones, mapa e ilustrações opcionais em SVG. |
 | `motion.js` | Movimento: cena "da rua até a cadeira" guiada pela rolagem, títulos que sobem palavra por palavra, faixa de serviços, parallax no hero, inclinação dos cartões, transições de página. |
 | `styles.css` | Design system com tokens e 3 temas: `classic`, `premium`, `urban`. |
 | `tests/agenda.test.mjs` | Testes da agenda. Rode com `node --test tests/`. |
@@ -31,7 +31,7 @@ Sem build, sem dependências: HTML, CSS e JavaScript puro, servido pelo GitHub P
    - `reviews`: só nota, número e trechos **reais** do Google, com link do perfil
    - `features`: desligue loja, planos, galeria etc. se o cliente não usar
    - `theme`: `classic`, `premium` ou `urban`
-3. Fotos: coloque os arquivos em `img/` (WebP ou JPEG, até ~1600 px) e preencha `image` nos serviços, galeria, equipe e produtos, e `brand.heroImage`. Só fotos próprias ou autorizadas.
+3. Fotos: coloque os arquivos em `img/` (WebP ou JPEG, até ~1600 px) e preencha `image` nos serviços, galeria, equipe e produtos, e `brand.heroImage`. Ao mudar a capa, atualize também `heroAlt` e `heroSrcset` ou remova `heroSrcset` se houver apenas um tamanho. Só fotos próprias ou autorizadas.
 4. Em `index.html`: troque título, description, Open Graph, `canonical`, e mude `noindex` para `index,follow`.
 5. Atualize `sitemap.xml` e `robots.txt` com o endereço final.
 6. Rode `node --test tests/` e publique.
@@ -44,23 +44,23 @@ Com `demo: false`, o site também gera dados estruturados `HairSalon` (schema.or
 - Faixa no topo avisando que é demonstração.
 - Agenda fictícia (`Schedule.demoBusy`), sempre igual para o mesmo dia. Nenhuma reserva é criada.
 - Botões de WhatsApp abrem uma janela com o texto que seria enviado. Nenhuma mensagem sai.
-- Ilustrações e mapa rotulados como ilustrativos.
+- Imagens demonstrativas geradas por IA e mapa ilustrativo.
 - Página `#apresentacao`: troca de tema, pacotes Essencial/Profissional/Premium, link para o painel.
 - Página `#painel`: **maquete** do painel do barbeiro. Bloqueios ficam só no navegador.
 
 ## Movimento
 
 Referência de estilo: o template gratuito "Barbershop Walk-In" do MotionSites.ai (rolar a página leva da rua até a cadeira).
-**Nenhum código, prompt, vídeo ou imagem do MotionSites foi copiado.** Os termos deles proíbem redistribuir o texto do prompt e o código-fonte, e não deixam claro o uso dos vídeos em sites de clientes. A cena aqui é desenhada em SVG próprio e animada com `motion.js`.
+**Nenhum código, prompt, vídeo ou imagem do MotionSites foi copiado.** Os termos deles proíbem redistribuir o texto do prompt e o código-fonte, e não deixam claro o uso dos vídeos em sites de clientes. A cena usa três imagens WebP e é animada por `motion.js`.
 
-- **Da rua até a cadeira:** seção fixa de 380vh com 3 fotos (`img/01-fachada`, `img/02-interior`, `img/03-cadeira`, imagens demonstrativas geradas por IA, sem pessoas).
+- **Da rua até a cadeira:** seção fixa de 340vh com 3 fotos (`img/01-fachada`, `img/02-interior`, `img/03-cadeira`, imagens demonstrativas geradas por IA, sem pessoas).
   1. A fachada aproxima em direção à porta.
   2. Troca gradual para o salão, com o arco do fundo das duas fotos no mesmo lugar e no mesmo tamanho (sem "pulo").
   3. O salão assenta e a câmera anda até a cadeira da frente.
   4. Troca gradual para o close da cadeira, alinhada pela própria cadeira.
   O alinhamento usa pontos de referência de cada foto (`anchor`, `anchor2`) e as proporções `entryRatio` e `chairRatio` no `config.js`. A foto nunca sai do quadro (sem borda vazia). As 3 fotos são carregadas e decodificadas antes de a animação começar. Cada foto tem versão de 900 px (celular, ~50–77 KB) e 1536 px.
   Para outro cliente: troque as fotos e ajuste `pos`/`anchor`. A 3ª foto é opcional. Sem fotos, volta a ilustração em SVG.
-  Com "reduzir movimento": mostra só a foto do salão, sem zoom.
+  Em telas baixas ou com a opção de reduzir movimento ativada, o site mostra só a foto do salão, sem zoom.
 - **Títulos** sobem palavra por palavra ao aparecer. **Faixa** com serviços e preços em loop (pausa ao passar o mouse).
 - **Parallax** leve no hero, **cabeçalho** compacto ao rolar, **cartões** inclinam com o mouse, **total do carrinho** pulsa, **troca de página** com fade.
 - Só `transform` e `opacity` são animados, com um único `requestAnimationFrame` por rolagem.
@@ -82,7 +82,7 @@ Para ligar Google Analytics/Tag Manager num cliente, avalie consentimento de coo
 
 ## Limitações conhecidas
 
-- **Poucas fotos.** Só a cena "da rua até a cadeira" usa fotos (geradas por IA, marcadas como demonstrativas). Hero, serviços, portfólio, equipe e loja ainda são ilustrações SVG. Antes de vender, o ideal é ter fotos de uma barbearia parceira (com autorização).
+- **Imagens da demonstração.** A capa reutiliza a cadeira da sequência. Os oito serviços e os sete itens da loja usam imagens geradas por IA, sem pessoas. A equipe aparece em texto e o guia de estilos (`#portfolio`) usa `description` e a imagem do serviço nos detalhes. Para mostrar um trabalho real, configure `image` no item da galeria com uma foto autorizada.
 - **Agenda não é real.** Sem servidor, o site só prepara a solicitação pelo WhatsApp. O GitHub Pages não roda backend.
 - Rotas com `#` limitam a indexação de páginas internas. Para SEO forte em clientes, gerar páginas estáticas por serviço (fase P2).
 - Comparador antes/depois e vídeo no hero não foram feitos: dependem de fotos/vídeos autorizados.
